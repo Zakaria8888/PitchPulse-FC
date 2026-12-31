@@ -16,11 +16,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -31,30 +31,10 @@ jobs:
       - name: Generate Android project
         run: flutter create . --platforms=android --org com.pitchpulse --project-name pitchpulse_fc --no-pub
 
-      - name: Disable problematic Android Lint tasks
-        shell: bash
-        run: |
-          if [ -f android/app/build.gradle.kts ]; then
-            cat >> android/app/build.gradle.kts <<'GRADLE'
+      - name: Check Java
+        run: java -version
 
-          tasks.configureEach {
-              if (name.startsWith("lint", ignoreCase = true)) {
-                  enabled = false
-              }
-          }
-          GRADLE
-          elif [ -f android/app/build.gradle ]; then
-            cat >> android/app/build.gradle <<'GRADLE'
-
-          tasks.configureEach { task ->
-              if (task.name.toLowerCase().startsWith("lint")) {
-                  task.enabled = false
-              }
-          }
-          GRADLE
-          fi
-
-      - name: Get dependencies
+      - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
