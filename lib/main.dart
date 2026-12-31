@@ -173,8 +173,10 @@ class StatCard extends StatelessWidget {
         ),
       ),
     );
+        ),
+      );
+    }
   }
-}
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
