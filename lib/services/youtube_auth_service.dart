@@ -8,7 +8,7 @@ class YouTubeAuthService {
   static const _kChannelTitle = 'yt_channel_title';
   static const _kChannelId = 'yt_channel_id';
 
-  Future<Map<String, String>?> fetchAndCacheChannelInfo() async {
+Future<Map<String, String>?> fetchAndCacheChannelInfo() async {
     final token = await getAccessToken();
     if (token == null) return null;
 
