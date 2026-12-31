@@ -1,9 +1,8 @@
 import 'dart:convert';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 class YouTubeAuthService {
-  static const _storage = FlutterSecureStorage();
+  static final Map<String, String> _memoryStore = <String, String>{};
   static const _kAccessToken = 'yt_access_token';
   static const _kRefreshToken = 'yt_refresh_token';
   static const _kChannelTitle = 'yt_channel_title';
@@ -13,14 +12,14 @@ class YouTubeAuthService {
     required String accessToken,
     String? refreshToken,
   }) async {
-    await _storage.write(key: _kAccessToken, value: accessToken);
+    _memoryStore[_kAccessToken] = accessToken;
     if (refreshToken != null && refreshToken.isNotEmpty) {
-      await _storage.write(key: _kRefreshToken, value: refreshToken);
+      _memoryStore[_kRefreshToken] = refreshToken;
     }
   }
 
-  Future<String?> getAccessToken() => _storage.read(key: _kAccessToken);
-  Future<String?> getRefreshToken() => _storage.read(key: _kRefreshToken);
+  Future<String?> getAccessToken() async => _memoryStore[_kAccessToken];
+  Future<String?> getRefreshToken() async => _memoryStore[_kRefreshToken];
 
   Future<String?> refreshAccessToken({
     required String clientId,
@@ -48,7 +47,7 @@ class YouTubeAuthService {
     final newToken = data['access_token'] as String?;
     if (newToken == null) return null;
 
-    await _storage.write(key: _kAccessToken, value: newToken);
+    _memoryStore[_kAccessToken] = newToken;
     return newToken;
   }
 
@@ -74,16 +73,16 @@ class YouTubeAuthService {
     final snippet = (item['snippet'] as Map<String, dynamic>?) ?? const {};
     final title = snippet['title'] as String? ?? '';
 
-    await _storage.write(key: _kChannelId, value: id);
-    await _storage.write(key: _kChannelTitle, value: title);
+    _memoryStore[_kChannelId] = id;
+    _memoryStore[_kChannelTitle] = title;
 
     return {'id': id, 'title': title};
   }
 
   Future<void> disconnect() async {
-    await _storage.delete(key: _kAccessToken);
-    await _storage.delete(key: _kRefreshToken);
-    await _storage.delete(key: _kChannelId);
-    await _storage.delete(key: _kChannelTitle);
+    _memoryStore.remove(_kAccessToken);
+    _memoryStore.remove(_kRefreshToken);
+    _memoryStore.remove(_kChannelId);
+    _memoryStore.remove(_kChannelTitle);
   }
 }
