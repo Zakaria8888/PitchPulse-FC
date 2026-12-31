@@ -253,7 +253,7 @@ class _LibraryPageState extends State<LibraryPage> {
       final name =
           'video_${DateTime.now().millisecondsSinceEpoch}.$extension';
 
-      final savedFile = await File(selectedVideo.path)
+      await File(selectedVideo.path)
           .copy('${directory.path}/$name');
 
       await loadVideos();
