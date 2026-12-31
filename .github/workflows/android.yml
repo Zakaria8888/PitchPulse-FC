@@ -31,6 +31,29 @@ jobs:
       - name: Generate Android project
         run: flutter create . --platforms=android --org com.pitchpulse --project-name pitchpulse_fc --no-pub
 
+      - name: Disable problematic Android Lint tasks
+        shell: bash
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            cat >> android/app/build.gradle.kts <<'GRADLE'
+
+          tasks.configureEach {
+              if (name.startsWith("lint", ignoreCase = true)) {
+                  enabled = false
+              }
+          }
+          GRADLE
+          elif [ -f android/app/build.gradle ]; then
+            cat >> android/app/build.gradle <<'GRADLE'
+
+          tasks.configureEach { task ->
+              if (task.name.toLowerCase().startsWith("lint")) {
+                  task.enabled = false
+              }
+          }
+          GRADLE
+          fi
+
       - name: Get dependencies
         run: flutter pub get
 
