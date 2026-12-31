@@ -8,50 +8,7 @@ class YouTubeAuthService {
   static const _kChannelTitle = 'yt_channel_title';
   static const _kChannelId = 'yt_channel_id';
 
-  Future<void> saveTokens({
-    required String accessToken,
-    String? refreshToken,
-  }) async {
-    _memoryStore[_kAccessToken] = accessToken;
-    if (refreshToken != null && refreshToken.isNotEmpty) {
-      _memoryStore[_kRefreshToken] = refreshToken;
-    }
-  }
-
-  Future<String?> getAccessToken() async => _memoryStore[_kAccessToken];
-  Future<String?> getRefreshToken() async => _memoryStore[_kRefreshToken];
-
-  Future<String?> refreshAccessToken({
-    required String clientId,
-    String? clientSecret,
-  }) async {
-    final refreshToken = await getRefreshToken();
-    if (refreshToken == null || refreshToken.isEmpty) return null;
-
-    final body = <String, String>{
-      'client_id': clientId,
-      'grant_type': 'refresh_token',
-      'refresh_token': refreshToken,
-    };
-    if (clientSecret != null && clientSecret.isNotEmpty) {
-      body['client_secret'] = clientSecret;
-    }
-
-    final res = await http.post(
-      Uri.parse('https://oauth2.googleapis.com/token'),
-      body: body,
-    );
-    if (res.statusCode != 200) return null;
-
-    final data = jsonDecode(res.body) as Map<String, dynamic>;
-    final newToken = data['access_token'] as String?;
-    if (newToken == null) return null;
-
-    _memoryStore[_kAccessToken] = newToken;
-    return newToken;
-  }
-
-Future<Map<String, String>?> fetchAndCacheChannelInfo() async {
+  Future<Map<String, String>?> fetchAndCacheChannelInfo() async {
     final token = await getAccessToken();
     if (token == null) return null;
 
