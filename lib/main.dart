@@ -171,8 +171,6 @@ class StatCard extends StatelessWidget {
           Text(value, style: const TextStyle(color: gold)),
         ],
       ),
-    ),
-  );
 }
   }
 
