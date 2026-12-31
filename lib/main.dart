@@ -170,12 +170,11 @@ class StatCard extends StatelessWidget {
           Expanded(child: Text(title)),
           Text(value, style: const TextStyle(color: gold)),
         ],
-      ),
-          ),
         ),
-      );
-    }
+      ),
+    );
   }
+}
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
