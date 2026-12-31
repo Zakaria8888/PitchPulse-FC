@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_player/video_player.dart';
+import 'screens/cloud_studio_screen.dart';
 
 const gold = Color(0xFFD6AD50);
 const dark = Color(0xFF090909);
