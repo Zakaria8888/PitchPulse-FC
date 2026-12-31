@@ -109,11 +109,17 @@ class Dashboard extends StatelessWidget {
             icon: Icons.video_library,
           ),
           const SizedBox(height: 15),
-          const StatCard(
-            title: 'مونتاج الفيديوهات',
-            value: 'قريباً',
-            icon: Icons.movie_edit,
-          ),
+          StatCard(
+              title: 'مونتاج الفيديوهات',
+              value: 'استوديو 30 ثانية',
+              icon: Icons.movie_edit,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const CloudStudioScreen()),
+                );
+              },
+            ),
           const SizedBox(height: 15),
           const StatCard(
             title: 'قناة YouTube',
@@ -134,16 +140,18 @@ class Dashboard extends StatelessWidget {
 }
 
 class StatCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final IconData icon;
+    final String title;
+    final String value;
+    final IconData icon;
+    final VoidCallback? onTap;
 
-  const StatCard({
-    super.key,
-    required this.title,
-    required this.value,
-    required this.icon,
-  });
+    const StatCard({
+      super.key,
+      required this.title,
+      required this.value,
+      required this.icon,
+      this.onTap,
+    });
 
   @override
   Widget build(BuildContext context) {
@@ -163,9 +171,11 @@ class StatCard extends StatelessWidget {
           Text(value, style: const TextStyle(color: gold)),
         ],
       ),
-    );
+          ),
+        ),
+      );
+    }
   }
-}
 
 class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
