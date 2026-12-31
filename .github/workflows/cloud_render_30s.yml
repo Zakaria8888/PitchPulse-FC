@@ -1,0 +1,46 @@
+name: Cloud Render 30s Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "النص أو الأبيات (حتى 30 ثانية)"
+        required: true
+        default: "مرحباً بكم في PitchPulse-FC"
+      duration:
+        description: "المدة بالثواني (حد أقصى 30)"
+        required: false
+        default: "30"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python & FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg & Arabic/Noto fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Render 30s video
+        run: |
+          FONT_PATH="/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"
+          [ -f "$FONT_PATH" ] || FONT_PATH="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          python3 scripts/render_30s.py \
+            --text "${{ inputs.text }}" \
+            --duration "${{ inputs.duration }}" \
+            --font "$FONT_PATH" \
+            --out "out/reel_30s.mp4"
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitchpulse-reel-30s
+          path: out/reel_30s.mp4
+          retention-days: 7
