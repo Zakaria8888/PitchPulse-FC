@@ -51,7 +51,7 @@ class YouTubeAuthService {
     return newToken;
   }
 
-  Future<void> fetchAndCacheChannelInfo() async {
+  Future<Map<String, String>?> fetchAndCacheChannelInfo() async {
     final token = await getAccessToken();
     if (token == null) return null;
 
