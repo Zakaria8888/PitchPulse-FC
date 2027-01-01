@@ -116,7 +116,7 @@ class Dashboard extends StatelessWidget {
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const CloudStudioScreen()),
+                      MaterialPageRoute(builder: (_) => const CloudStudioScreen()),
                 );
               },
             ),
