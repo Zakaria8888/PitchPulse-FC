@@ -473,6 +473,16 @@ class _VideoPreviewState extends State<VideoPreview> {
                           ? Icons.pause
                           : Icons.play_arrow,
                     ),
+                    const SizedBox(height: 12),
+                    ElevatedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CloudStudioScreen()),
+                        );
+                      },
+                      icon: const Icon(Icons.cloud_upload),
+                      label: const Text('Cloud Studio'),
+                    ),
                   ),
                 ],
               )
